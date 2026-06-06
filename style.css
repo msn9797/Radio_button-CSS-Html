@@ -1,0 +1,77 @@
+*,
+*::after,
+*::before {
+  margin: 0;
+  padding: 1rem;
+  list-style: none;
+  box-sizing: border-box;
+}
+
+/* root */
+:root {
+}
+
+/* radio section */
+
+.select-type {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* background-color: yellow; */
+}
+
+.select-control input[type="radio"] {
+  display: none;
+  /* چون میخوایم خودمون درست کنیم */
+}
+
+.select-control {
+  cursor: pointer;
+  /* margin-left: 2rem; */
+  /* background-color: #fff; */
+  flex-grow: 1;
+}
+
+.select-type :not(:last-child) {
+  margin-left: 2rem;
+}
+/* بجز بچه اخر رو سلکت میکنه */
+
+.select-control label {
+  width: 100%;
+  display: block;
+  border-radius: 32px;
+  border: 2px solid #ccc;
+  padding: 1rem 2rem;
+  font-weight: 700;
+  color: #444;
+  text-align: center;
+  position: relative;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.select-control label::before {
+  position: absolute;
+  content: "";
+  width: 15px;
+  height: 15px;
+  /* background-color: darkgoldenrod; */
+  box-shadow: 0 0 0 2px #ccc;
+  border-radius: 100%;
+  right: 2.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 3px solid #fff;
+  transition: all 0.3s ease-out;
+}
+
+.select-control input[type="radio"]:checked + label {
+  border: 2px solid orangered;
+  color: orange;
+}
+
+.select-control input[type="radio"]:checked + label::before {
+  background-color: orangered;
+  box-shadow: 0 0 0 2px orangered;
+}
